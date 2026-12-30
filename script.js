@@ -305,3 +305,36 @@ pause.addEventListener("click", () => {
   setScene();
 });
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setScene(); }).observe(scene);
+
+// The highway board turns to the next temple town each time a vehicle passes
+const towns = [["திருப்பதி", "Tirupati", "Tirupati Balaji Temple"], ["பழனி", "Palani", "Palani Murugan Temple"], ["மதுரை", "Madurai", "Madurai Meenakshi Temple"], ["ராமேஸ்வரம்", "Rameswaram", "Rameswaram Temple"], ["திருவண்ணாமலை", "Tiruvannamalai", "Tiruvannamalai Temple"]];
+const sign = scene.querySelector(".sign");
+let town = 0;
+scene.querySelector(".lane").addEventListener("animationiteration", async event => {
+  if (event.target.tagName !== "IMG" || sign.matches(":hover, :focus")) return;
+  const flip = angles => sign.animate(angles.map(a => ({ transform: `perspective(500px) rotateX(${a}deg)` })), { duration: 220, easing: "ease-in-out", fill: "forwards" }).finished;
+  await flip([0, 90]);
+  town = (town + 1) % towns.length;
+  const [tamil, english, place] = towns[town];
+  sign.children[0].textContent = tamil;
+  sign.children[1].textContent = english;
+  sign.dataset.place = place;
+  flip([-90, 0]);
+});
+
+// Phones: long place lists start short, and the bottom bar leaves while booking
+for (const route of document.querySelectorAll(".route")) {
+  const count = route.querySelectorAll("li").length;
+  if (count < 9) continue;
+  const all = document.createElement("button");
+  all.type = "button";
+  all.className = "all";
+  all.textContent = `Show all ${count} places`;
+  all.addEventListener("click", () => {
+    route.classList.remove("short");
+    route.querySelectorAll("li button")[6].focus({ preventScroll: true });
+  });
+  route.classList.add("short");
+  route.append(all);
+}
+new IntersectionObserver(([entry]) => document.body.classList.toggle("booking", entry.isIntersecting), { rootMargin: "-45% 0px -45% 0px" }).observe($("book"));
