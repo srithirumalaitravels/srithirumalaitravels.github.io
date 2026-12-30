@@ -302,12 +302,13 @@ pause.addEventListener("click", () => {
   paused = !paused;
   pause.textContent = paused ? "Play" : "Pause";
   pause.setAttribute("aria-label", pause.textContent + " animation");
+  document.body.classList.toggle("still", paused);
   setScene();
 });
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setScene(); }).observe(scene);
 
 // The highway board turns to the next temple town each time a vehicle passes
-const towns = [["திருப்பதி", "Tirupati", "Tirupati Balaji Temple"], ["பழனி", "Palani", "Palani Murugan Temple"], ["மதுரை", "Madurai", "Madurai Meenakshi Temple"], ["ராமேஸ்வரம்", "Rameswaram", "Rameswaram Temple"], ["திருவண்ணாமலை", "Tiruvannamalai", "Tiruvannamalai Temple"]];
+const towns = [["திருப்பதி", "Tirupati", "Tirupati Balaji Temple"], ["பழனி", "Palani", "Palani Murugan Temple"], ["மதுரை", "Madurai", "Madurai Meenakshi Temple"], ["ராமேஸ்வரம்", "Rameswaram", "Rameswaram Temple"], ["ஸ்ரீரங்கம்", "Srirangam", "Srirangam Temple, Trichy"]];
 const sign = scene.querySelector(".sign");
 let town = 0;
 scene.querySelector(".lane").addEventListener("animationiteration", async event => {
@@ -338,3 +339,20 @@ for (const route of document.querySelectorAll(".route")) {
   route.append(all);
 }
 new IntersectionObserver(([entry]) => document.body.classList.toggle("booking", entry.isIntersecting), { rootMargin: "-45% 0px -45% 0px" }).observe($("book"));
+
+// The travelling light and the floating run only on cards that are on screen
+const lights = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    entry.target.classList.toggle("lit", entry.isIntersecting);
+    if (!entry.isIntersecting) entry.target.classList.remove("in"); // swing in again next time
+  }
+});
+const arrivals = new IntersectionObserver(entries => {
+  for (const entry of entries) if (entry.isIntersecting) entry.target.classList.add("in");
+}, { rootMargin: "0px 0px -12% 0px" });
+document.querySelectorAll(".hero, .board").forEach(el => lights.observe(el));
+document.querySelectorAll(".vehicle, .service, .safety li, .gallery button").forEach(el => {
+  el.classList.add("mover");
+  lights.observe(el);
+  arrivals.observe(el);
+});

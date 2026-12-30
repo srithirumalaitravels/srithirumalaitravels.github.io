@@ -236,6 +236,35 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 #speak:hover { background: #fff; }
 #speak svg { width: 1.8rem; }
 
+/* A gold light travels around the edge of each card. Only cards on screen are animated, to stay light on phones */
+@property --turn { syntax: "<angle>"; inherits: true; initial-value: 40deg; }
+.vehicle, .service, .safety li, .board, .hero::before { --fill: #231f4b; --edge: #5a4dc4; border: 3px solid transparent; box-shadow: 0 0 20px rgb(255 190 70 / .22); background: linear-gradient(var(--fill), var(--fill)) padding-box, conic-gradient(from var(--turn), var(--edge) 0 45%, #ffb52e 70%, #fffbe8 82%, #ffb52e 87%, var(--edge) 93%) border-box; }
+.safety li { --fill: #302a75; }
+.board { --fill: #0a0624; border-width: 3px; }
+.hero::before { --fill: #261d6c; }
+.service > div { background: none; border: 0; }
+.service:hover > div { background: rgb(255 255 255 / .1); }
+.lit { animation: turn 5s linear infinite; }
+.service.lit:nth-child(even), .vehicle.lit:nth-child(even), .safety .lit:nth-child(even) { animation-delay: -2.5s; }
+@keyframes turn { from { --turn: 0deg; } to { --turn: 360deg; } }
+.shot { position: relative; }
+.shot::after { content: ""; position: absolute; inset: -20% 0; background: linear-gradient(100deg, transparent 38%, rgb(255 244 205 / .5) 50%, transparent 62%); transform: translateX(-110%); pointer-events: none; }
+.lit .shot::after { animation: shine 5s ease-in-out infinite; }
+.vehicle.lit:nth-child(even) .shot::after { animation-delay: .5s; }
+@keyframes shine { 0%, 55% { transform: translateX(-110%); } 85%, 100% { transform: translateX(110%); } }
+.still .lit, .still .lit .shot::after { animation-play-state: paused; }
+
+/* Grid cards swing into place on the way down the page, then float gently */
+.block { overflow-x: clip; }
+.fleet, .services, .safety ul, .gallery { perspective: 1100px; }
+.mover { --from: -1; transition: opacity .7s, translate .9s cubic-bezier(.2, .8, .25, 1), rotate .9s cubic-bezier(.2, .8, .25, 1), scale .9s cubic-bezier(.2, .8, .25, 1); }
+.mover:nth-child(even) { --from: 1; transition-delay: .12s; }
+.mover:not(.in) { opacity: 0; translate: calc(var(--from) * 70px) 50px; rotate: y calc(var(--from) * -55deg); scale: .9; }
+.service.lit, .vehicle.lit, .safety .lit { animation: turn 5s linear infinite, float 5s ease-in-out infinite; }
+.gallery .lit { animation: float 5s ease-in-out infinite; }
+.gallery .lit:nth-child(even) { animation-delay: -2.5s; }
+@keyframes float { 50% { transform: translateY(var(--rise, -7px)); } }
+
 /* Phones: WhatsApp and booking always under the thumb */
 .bar, .all { display: none; }
 
@@ -309,7 +338,15 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   .pause { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; right: .4rem; bottom: .4rem; padding: 0; font-size: 0; border-radius: 50%; }
   .pause::before { content: ""; width: .7rem; height: .8rem; background: linear-gradient(90deg, #fff 35%, transparent 0 65%, #fff 0); }
   .stopped .pause::before { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .card { padding: .35rem .6rem .25rem; }
+  .ride { --h: 7.5rem; grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); }
+  .photo { inset: 0 auto 7.5rem 0; }
+  .photo.right { inset: 0 0 7.5rem auto; }
+  .card { bottom: 8.1rem; padding: .35rem .6rem .25rem; }
+  .sign { padding: .4rem .3rem .3rem; line-height: 1.2; border-radius: 7px; box-shadow: inset 0 0 0 2px #0b6b45, inset 0 0 0 3.5px #fff, 0 4px 10px rgb(5 2 24 / .6); }
+  .sign b { font-size: 1rem; line-height: 1.4; }
+  .sign strong { font-size: 1.0625rem; }
+  .sign span { font-size: 1rem; }
+  .lane i { width: 13rem; margin-left: -6.5rem; }
   .card strong { font-size: 1rem; }
   .vehicle h3 { font-size: 1.3rem; }
   .vehicle li { padding-left: 1.3rem; font-size: 1.0625rem; }
@@ -358,5 +395,9 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   html { scroll-behavior: auto; }
   .lane img { animation-name: arrive-gently, front; }
   .lane i::before { animation-duration: 1.2s; }
+  .lit, .service.lit, .vehicle.lit, .safety .lit, .gallery .lit { animation-duration: 9s; }
+  .mover { --rise: -5px; }
+  .mover:not(.in) { translate: 0 30px; rotate: none; scale: 1; }
+  .lit .shot::after { animation-duration: 9s; }
   .button, .service > div, .gallery img { transition: none; }
 }
