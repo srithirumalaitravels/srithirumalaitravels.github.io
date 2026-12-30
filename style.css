@@ -80,7 +80,7 @@ h1 { perspective: 900px; }
   .car { animation: approach 1.8s .5s cubic-bezier(.3, .1, .2, 1) backwards, bounce .55s 2.3s ease-in-out infinite, car-lead 15s ease-in-out infinite; }
   .speaking .waves { animation: flash 1s infinite; }
   .road i { animation: road .7s linear infinite reverse; }
-  .sign, .tree { animation: pass 10.4s calc(var(--n) * 2.6s - 4s) linear infinite reverse; }
+  .sign, .tree { animation: pass-wide 10.4s calc(var(--n) * 2.6s - 4s) linear infinite reverse; }
   .three-d { animation: stand 1.2s .2s cubic-bezier(.2, .9, .3, 1.15) backwards; }
   .balaji { animation: appear 1.2s ease-out backwards; }
   .drive.stopped * { animation-play-state: paused; }
@@ -92,9 +92,8 @@ h1 { perspective: 900px; }
 @keyframes car-lead { 0%, 32%, 96%, 100% { translate: calc(var(--u) * 35) -20cqh; scale: .4; z-index: 0; } 41%, 87% { translate: calc(var(--u) * 26) -8cqh; scale: .66; z-index: 1; } 50%, 78% { translate: calc(var(--u) * 8) 0; scale: 1; z-index: 2; } }
 @keyframes flash { 0%, 45% { opacity: 0; } 15%, 30%, 60% { opacity: 1; } }
 @keyframes road { to { transform: translateY(400px); } }
-@keyframes pass { from { transform: translate3d(calc(var(--side) * var(--far, 74cqw)), 0, -5520px); opacity: 0; } 35% { opacity: 0; } 50% { opacity: 1; } to { transform: translate3d(calc(var(--side) * var(--far, 74cqw)), 0, 420px); opacity: 1; } }
-/* On wide screens signs and trees appear below the name, never behind it */
-@keyframes pass-wide { from { transform: translate3d(calc(var(--side) * var(--far)), 0, -5520px); opacity: 0; } 35% { opacity: 0; } 50%, 78% { opacity: 1; } 86% { opacity: 0; } to { transform: translate3d(calc(var(--side) * var(--far)), 0, 420px); opacity: 0; } }
+/* Signs and trees appear below the name, never behind it */
+@keyframes pass-wide { from { transform: translate3d(calc(var(--side) * var(--far, 74cqw)), 0, -5520px); opacity: 0; } 35% { opacity: 0; } 50%, 78% { opacity: 1; } 86% { opacity: 0; } to { transform: translate3d(calc(var(--side) * var(--far, 74cqw)), 0, 420px); opacity: 0; } }
 @keyframes stand { from { transform: rotateX(88deg); opacity: 0; } }
 @keyframes appear { from { opacity: 0; } }
 
@@ -230,7 +229,6 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   .hero { --side-gap: max(1.25rem, (100vw - 1195px) / 2); grid-template: auto 1fr auto auto 1fr / 18.5rem minmax(0, 1fr) 18.5rem; grid-template-areas: "name name name" "scene . ." "scene . quick" "scene . extra" "scene . ."; min-height: max(39rem, min(100svh - 5rem, 58rem)); padding-inline: var(--side-gap); }
   .drive { grid-area: 1 / 1 / -1 / -1; margin-inline: calc(var(--side-gap) * -1); --road: 66cqw; --trees: 62cqw; }
   .sign { --far: 43cqw; top: -20cqh; height: 68cqh; }
-  .sign, .tree { animation-name: pass-wide; }
   .front { --u: min(.36cqw, .6cqh); }
   .gate { translate: calc(var(--side) * 225px) 0; }
   .crest { padding-top: .6rem; }
