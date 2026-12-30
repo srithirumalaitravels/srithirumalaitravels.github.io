@@ -311,8 +311,8 @@ const towns = [["திருப்பதி", "Tirupati", "Tirupati Balaji Temp
 const sign = scene.querySelector(".sign");
 let town = 0;
 scene.querySelector(".lane").addEventListener("animationiteration", async event => {
-  if (event.target.tagName !== "IMG" || sign.matches(":hover, :focus")) return;
-  const flip = angles => sign.animate(angles.map(a => ({ transform: `perspective(500px) rotateX(${a}deg)` })), { duration: 220, easing: "ease-in-out", fill: "forwards" }).finished;
+  if (event.animationName === "front" || event.target.tagName !== "IMG" || sign.matches(":hover, :focus")) return;
+  const flip = angles => calm.matches || !sign.animate ? null : sign.animate(angles.map(a => ({ transform: `perspective(500px) rotateX(${a}deg)` })), { duration: 220, easing: "ease-in-out", fill: "forwards" }).finished;
   await flip([0, 90]);
   town = (town + 1) % towns.length;
   const [tamil, english, place] = towns[town];

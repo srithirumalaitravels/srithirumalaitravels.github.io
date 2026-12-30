@@ -87,31 +87,40 @@ h1 { perspective: 900px; }
 .ig { color: #fff; background: linear-gradient(75deg, #6d2fb5, #b8257f 55%, #c9392b); }
 .ig:hover { background: linear-gradient(75deg, #57249a, #991c69 55%, #ab2d21); }
 .defs { position: absolute; }
+/* The small road runs on every phone. Battery saver on Android asks for less motion, so those phones get a gentle version (see the end of this file) */
+.lane i::before { animation: road .5s linear infinite; }
+.lane img { animation: arrive 9s infinite, front 9s infinite; will-change: transform; }
+.lane .car { animation-delay: -4.5s; }
 @media (prefers-reduced-motion: no-preference) {
   .photo.left { animation: from-left 1s cubic-bezier(.15, .8, .3, 1) backwards; }
   .photo.right { animation: from-right 1s cubic-bezier(.15, .8, .3, 1) backwards; }
   .photo img { animation: closer 14s ease-in-out infinite alternate; }
   .photo.right img { animation-delay: -7s; }
-  .lane i::before { animation: road .5s linear infinite; }
-  .lane img { animation: arrive 9s infinite; }
-  .lane .car { animation-delay: -4.5s; }
   .speaking .waves { animation: flash 1s infinite; }
   .three-d { animation: stand 1.2s .2s cubic-bezier(.2, .9, .3, 1.15) backwards; }
   .balaji { animation: appear 1.2s ease-out backwards; }
-  .drive.stopped * { animation-play-state: paused; }
 }
+.drive.stopped *, .drive.stopped .lane i::before { animation-play-state: paused; }
 @keyframes from-left { from { transform: translateX(-100%); } }
 @keyframes from-right { from { transform: translateX(100%); } }
 @keyframes closer { from { object-view-box: inset(0); } to { object-view-box: inset(9% 7% 5%); } }
 @keyframes road { to { transform: translateY(200px); } }
 @keyframes arrive {
-  0% { transform: translate3d(calc(-50% + var(--side)), 0, -1800px); opacity: 0; z-index: 1; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  0% { transform: translate3d(calc(-50% + var(--side)), 0, -1800px); opacity: 0; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
   8% { opacity: 1; }
-  44% { transform: translate3d(calc(-50% + var(--side)), 0, -28px); z-index: 1; animation-timing-function: linear; }
-  45% { z-index: 2; }
+  44% { transform: translate3d(calc(-50% + var(--side)), 0, -28px); animation-timing-function: linear; }
   72% { transform: translate3d(calc(-50% + var(--side)), 0, -4px); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  88% { transform: translate3d(calc(-50% + var(--side) * 2.2), 0, 100px); opacity: 1; z-index: 2; }
+  88% { transform: translate3d(calc(-50% + var(--side) * 2.2), 0, 100px); opacity: 1; }
   89%, 100% { transform: translate3d(calc(-50% + var(--side) * 2.2), 0, 100px); opacity: 0; }
+}
+/* Whichever vehicle is nearer is drawn in front; kept apart so phones can run the movement smoothly */
+@keyframes front { 0%, 44% { z-index: 1; } 45%, 100% { z-index: 2; } }
+@keyframes arrive-gently {
+  0% { transform: translate3d(calc(-50% + var(--side)), 0, -900px); opacity: 0; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
+  10% { opacity: 1; }
+  55% { transform: translate3d(calc(-50% + var(--side)), 0, -28px); opacity: 1; animation-timing-function: linear; }
+  82% { transform: translate3d(calc(-50% + var(--side)), 0, -10px); opacity: 1; }
+  92%, 100% { transform: translate3d(calc(-50% + var(--side)), 0, -4px); opacity: 0; }
 }
 @keyframes flash { 0%, 45% { opacity: 0; } 15%, 30%, 60% { opacity: 1; } }
 @keyframes stand { from { transform: rotateX(88deg); opacity: 0; } }
@@ -347,6 +356,7 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 @media (max-width: 350px) { .fields { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pause { display: none; }
+  .lane img { animation-name: arrive-gently, front; }
+  .lane i::before { animation-duration: 1.2s; }
   .button, .service > div, .gallery img { transition: none; }
 }
