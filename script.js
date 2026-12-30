@@ -147,7 +147,7 @@ function ready() {
 }
 
 // WhatsApp number with country code, digits only
-const WHATSAPP = "919688072057";
+const WHATSAPP = "919095592755";
 form.addEventListener("submit", event => {
   event.preventDefault();
   if (!ready()) return;
@@ -155,7 +155,7 @@ form.addEventListener("submit", event => {
   $("status").textContent = "WhatsApp is opening with your message. Tap Send to finish your booking.";
   if (!calm.matches) {
     const go = form.querySelector(".go");
-    go.querySelector("svg").animate([{ transform: "translateX(-80px)" }, { transform: `translateX(${go.offsetWidth + 20}px)` }], { duration: 1400, easing: "ease-in" });
+    go.querySelector(":scope > svg").animate([{ transform: "translateX(-80px)" }, { transform: `translateX(${go.offsetWidth + 20}px)` }], { duration: 1400, easing: "ease-in" });
     go.querySelector("span").animate([{ opacity: 1 }, { opacity: .15, offset: .2 }, { opacity: .15, offset: .8 }, { opacity: 1 }], 1500);
   }
   if (inInstagram) location.href = link;
@@ -222,6 +222,76 @@ heroBox.addEventListener("pointermove", event => {
   if (calm.matches || event.pointerType !== "mouse") return;
   heroBox.style.setProperty("--x", ((.5 - event.clientX / innerWidth) * 1.6).toFixed(2));
 });
+
+// Welcome voice: uses the voices already on the visitor's phone or computer
+const greetings = {
+  ta: ["வணக்கம், ஸ்ரீ திருமலை டூர்ஸ் & டிராவல்ஸ் உங்களை அன்புடன் வரவேற்கிறது", "கேட்க தட்டவும்", "வணக்கம்! ஸ்ரீ திருமலை டூர்ஸ் அண்ட் டிராவல்ஸ் உங்களை அன்புடன் வரவேற்கிறது."],
+  en: ["Hello, Sri Thirumalai Tours & Travels warmly welcomes you", "Tap to listen", "Hello! Sri Thirumalai Tours and Travels warmly welcomes you."],
+  te: ["నమస్కారం, శ్రీ తిరుమల టూర్స్ & ట్రావెల్స్ మిమ్మల్ని ప్రేమతో స్వాగతిస్తోంది", "వినడానికి నొక్కండి", "నమస్కారం! శ్రీ తిరుమల టూర్స్ అండ్ ట్రావెల్స్ మిమ్మల్ని ప్రేమతో స్వాగతిస్తోంది."],
+  ml: ["നമസ്കാരം, ശ്രീ തിരുമല ടൂർസ് & ട്രാവൽസ് നിങ്ങളെ സ്നേഹത്തോടെ സ്വാഗതം ചെയ്യുന്നു", "കേൾക്കാൻ തൊടുക", "നമസ്കാരം! ശ്രീ തിരുമല ടൂർസ് ആൻഡ് ട്രാവൽസ് നിങ്ങളെ സ്നേഹത്തോടെ സ്വാഗതം ചെയ്യുന്നു."],
+  kn: ["ನಮಸ್ಕಾರ, ಶ್ರೀ ತಿರುಮಲ ಟೂರ್ಸ್ & ಟ್ರಾವೆಲ್ಸ್ ನಿಮ್ಮನ್ನು ಪ್ರೀತಿಯಿಂದ ಸ್ವಾಗತಿಸುತ್ತದೆ", "ಕೇಳಲು ಒತ್ತಿರಿ", "ನಮಸ್ಕಾರ! ಶ್ರೀ ತಿರುಮಲ ಟೂರ್ಸ್ ಅಂಡ್ ಟ್ರಾವೆಲ್ಸ್ ನಿಮ್ಮನ್ನು ಪ್ರೀತಿಯಿಂದ ಸ್ವಾಗತಿಸುತ್ತದೆ."],
+  hi: ["नमस्ते, श्री तिरुमलै टूर्स & ट्रैवल्स आपका स्नेहपूर्वक स्वागत करता है", "सुनने के लिए छुएँ", "नमस्ते! श्री तिरुमलै टूर्स एंड ट्रैवल्स आपका स्नेहपूर्वक स्वागत करता है।"],
+};
+const synth = window.speechSynthesis;
+const speakButton = $("speak"), language = $("voice-lang"), voiceNote = $("voice-note");
+let line = null, watch = 0;
+const findVoice = code => synth.getVoices().filter(v => v.lang.toLowerCase().startsWith(code))
+  .sort((a, b) => /IN$/i.test(b.lang) - /IN$/i.test(a.lang))[0];
+function showGreeting() {
+  const [text, hint] = greetings[language.value];
+  $("greeting").textContent = text;
+  $("greeting").lang = language.value;
+  voiceNote.textContent = hint;
+}
+function stopVoice() {
+  line = null;
+  clearInterval(watch);
+  if (synth?.speaking || synth?.pending) synth.cancel();
+  speakButton.classList.remove("speaking");
+}
+function playVoice() {
+  stopVoice();
+  showGreeting();
+  if (!synth) { voiceNote.textContent = "This browser cannot play the voice."; return; }
+  let code = language.value;
+  // Phones without this language's voice still get a spoken welcome in English
+  if (synth.getVoices().length && !findVoice(code)) {
+    voiceNote.textContent = `No ${language.selectedOptions[0].text} voice on this device. Playing English.`;
+    code = "en";
+  }
+  const mine = line = new SpeechSynthesisUtterance(greetings[code][2]);
+  const voice = findVoice(code);
+  if (voice) mine.voice = voice;
+  mine.lang = voice?.lang || code + "-IN";
+  mine.rate = .92;
+  mine.onstart = () => speakButton.classList.add("speaking");
+  mine.onend = mine.onerror = event => {
+    if (line !== mine) return;
+    stopVoice();
+    if (event.type === "error") voiceNote.textContent = "The voice did not play. Try another language.";
+  };
+  synth.speak(mine);
+  // Some browsers never report the end, so check for it
+  let quiet = 0;
+  watch = setInterval(() => {
+    quiet = synth.speaking ? 0 : quiet + 1;
+    if (quiet > 3) stopVoice();
+  }, 400);
+}
+synth?.getVoices(); // starts loading the voice list
+const voiceBox = $("voice-box");
+speakButton.addEventListener("click", () => {
+  voiceBox.hidden = false;
+  if (line) stopVoice(); else playVoice();
+});
+$("voice-close").addEventListener("click", () => {
+  stopVoice();
+  voiceBox.hidden = true;
+  speakButton.focus({ preventScroll: true });
+});
+language.addEventListener("change", playVoice);
+showGreeting();
+addEventListener("pagehide", stopVoice);
 
 // Pause the driving scene: by button, or while it is off screen
 const scene = document.querySelector(".drive");
