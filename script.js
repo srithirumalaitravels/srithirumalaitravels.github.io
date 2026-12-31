@@ -308,26 +308,32 @@ pause.addEventListener("click", () => {
 });
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setScene(); }).observe(scene);
 
-// The van drives in first. Choosing Van or Car sends one past the camera and brings in the other
+// The van drives in first. The buttons, or a finger swipe, slide one vehicle out and the other in on the same road
 const caption = scene.querySelector(".caption");
-const picks = scene.querySelectorAll(".picker button");
+const picks = [...scene.querySelectorAll(".picker button")];
+const slides = picks.map(b => scene.querySelector(`.rig.${b.dataset.show} .slide`));
 const bookButton = document.querySelector("#quick button");
-let captionTimer = 0;
-picks.forEach(button => button.addEventListener("click", () => {
+let shown = 0, side = 1, moving = false, movingTimer = 0, captionTimer = 0;
+// side: where the waiting vehicle stands, 1 = right of the scene, -1 = left; pull: how far the finger has moved
+const place = (pull = 0) => slides.forEach((slide, i) => {
+  slide.style.transform = `translate3d(calc(${i === shown ? 0 : side * 175}cqw + ${pull}px), 0, 0)`;
+});
+const settle = () => {
+  moving = true;
+  clearTimeout(movingTimer);
+  movingTimer = setTimeout(() => { moving = false; }, 850);
+  scene.classList.remove("held");
+  void scene.offsetWidth; // lets the slide start from where the finger left it
+  place();
+};
+function choose(index) {
   if (paused) pause.click();
-  if (button.getAttribute("aria-pressed") === "true") return;
+  if (index === shown) return;
+  shown = index;
+  side = -side; // the vehicle that leaves goes on in the same direction
+  settle();
+  const button = picks[index];
   picks.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-  const next = scene.querySelector(`.rig.${button.dataset.show}`);
-  const last = scene.querySelector(".rig.on");
-  scene.classList.remove("cut", "swap");
-  next.classList.remove("leaving");
-  last.classList.remove("on");
-  void scene.offsetWidth; // lets the film effects start again
-  scene.classList.add("cut", "swap");
-  last.classList.add("leaving");
-  next.style.setProperty("--delay", ".55s");
-  next.classList.add("on");
-  scene.querySelectorAll(".world").forEach(w => w.classList.toggle("on", w.contains(next)));
   field.vehicle.value = button.dataset.vehicle;
   update();
   bookButton.textContent = `Book the ${button.dataset.show}`;
@@ -337,11 +343,40 @@ picks.forEach(button => button.addEventListener("click", () => {
     caption.children[0].textContent = button.dataset.name;
     caption.children[1].textContent = button.dataset.kind;
     caption.classList.remove("away");
-  }, 900);
-}));
+  }, 300);
+}
+picks.forEach((button, i) => button.addEventListener("click", () => choose(i)));
 scene.addEventListener("animationend", event => {
-  if (event.animationName.startsWith("leave")) event.target.classList.remove("leaving");
+  if (event.animationName.startsWith("arrive")) scene.classList.remove("fresh");
 });
+
+let touch = null;
+scene.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button || moving || event.target.closest("button")) return;
+  touch = { id: event.pointerId, x: event.clientX, time: event.timeStamp, pull: 0 };
+});
+scene.addEventListener("pointermove", event => {
+  if (!touch || event.pointerId !== touch.id) return;
+  const pull = event.clientX - touch.x;
+  if (!scene.classList.contains("held")) {
+    if (Math.abs(pull) < 8) return;
+    scene.classList.add("held");
+    scene.setPointerCapture(event.pointerId);
+  }
+  touch.pull = pull;
+  side = pull < 0 ? 1 : -1; // the next vehicle follows the finger in
+  place(pull * 1.4);
+});
+const letGo = event => {
+  if (!touch || event.pointerId !== touch.id) return;
+  const { pull, time } = touch;
+  touch = null;
+  if (!scene.classList.contains("held")) return;
+  const far = Math.abs(pull) > scene.clientWidth * .22 || Math.abs(pull) / (event.timeStamp - time) > .45;
+  if (far && event.type === "pointerup") choose(1 - shown); else settle();
+};
+scene.addEventListener("pointerup", letGo);
+scene.addEventListener("pointercancel", letGo);
 
 // Phones: long place lists start short, and the bottom bar leaves while booking
 for (const route of document.querySelectorAll(".route")) {

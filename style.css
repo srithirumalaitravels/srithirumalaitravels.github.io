@@ -43,48 +43,38 @@ nav a:hover { text-decoration: underline; text-decoration-color: var(--marigold)
 h1 { perspective: 900px; }
 
 /* All sizes inside the scene follow its height (cqh), so phones and computers show the same picture */
-.stage { --far: 54cqh; --rest: -32cqh; --near: .7377; --mid: 53%; --fit: 98cqw; --van-fit: 114cqw; grid-area: scene; position: relative; height: clamp(21rem, 100svh - 23.5rem, 38rem); container-type: size; overflow: hidden; background: #1b0a1f; }
+.stage { --far: 54cqh; --rest: -32cqh; --near: .7377; --mid: 53%; --fit: 98cqw; --van-fit: 114cqw; grid-area: scene; position: relative; height: clamp(21rem, 100svh - 23.5rem, 38rem); container-type: size; overflow: hidden; touch-action: pan-y; background: #1b0a1f; }
 .stage > *, .camera > *, .world > *, .rig > * { position: absolute; }
 .camera, .sky { inset: 0; }
 .sky { bottom: var(--far); background: radial-gradient(ellipse 60% 55% at 50% 100%, #ffd08a, rgb(255 150 90 / .55) 35%, transparent), linear-gradient(#1c0820, #4b1550 38%, #a8336b 72%, #f08a5a); }
 .skyline { inset: auto 0 calc(var(--far) - .5px); width: 100%; max-width: none; height: 32cqh; transform-origin: 50% 100%; }
 .ground { inset: calc(100cqh - var(--far)) 0 0; background: linear-gradient(#6d2a55, #2a0f2f 16%, #17071b); }
-/* Each vehicle has its own road, matched to the angle of its picture; both come from the left */
-.world { --lane: calc(var(--end) - (var(--end) - var(--mid)) / var(--near)); inset: 0; perspective: 90cqh; perspective-origin: var(--end) calc(100cqh - var(--far)); visibility: hidden; opacity: 0; transition: opacity .35s .6s, visibility 0s .95s; }
-.world.van { --end: calc(var(--mid) - 52cqh); }
-.world.car { --end: 14%; }
-.world.on { visibility: visible; opacity: 1; transition: opacity .35s .6s, visibility 0s .5s; }
-.asphalt { left: var(--lane); bottom: 0; width: 190cqh; height: 620cqh; margin-left: -137cqh; background: linear-gradient(#7d3a63, #2a1a2e 30%, #1d1320); border: solid #f4e9f2; border-width: 0 3cqh; transform: rotateX(90deg); transform-origin: 50% 100%; overflow: hidden; }
-.asphalt::before { content: ""; position: absolute; inset: -60cqh 0 0; background: linear-gradient(#ffd15c 50%, transparent 0) 50% 100% / 4cqh 60cqh repeat-y; animation: road .42s linear infinite reverse; }
-.asphalt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 52%, rgb(255 170 110 / .3) 72%, transparent 92%); }
+/* One road for both vehicles. It never leaves the screen, so changing vehicle cannot flash */
+.world { --end: calc(var(--mid) - 48cqh); --lane: calc(var(--end) - (var(--end) - var(--mid)) / var(--near)); inset: 0; perspective: 90cqh; perspective-origin: var(--end) calc(100cqh - var(--far)); }
+.asphalt { left: var(--lane); bottom: 0; width: 190cqh; height: 620cqh; margin-left: -137cqh; background: linear-gradient(90deg, transparent 52%, rgb(255 170 110 / .3) 72%, transparent 92%), linear-gradient(#7d3a63, #2a1a2e 30%, #1d1320); border: solid #f4e9f2; border-width: 0 3cqh; transform: rotateX(90deg); transform-origin: 50% 100%; overflow: hidden; }
+.asphalt::before { content: ""; position: absolute; inset: -60cqh auto 0 calc(50% - 2cqh); width: 4cqh; background: linear-gradient(#ffd15c 50%, transparent 0) 50% 100% / 4cqh 60cqh repeat-y; animation: road .42s linear infinite reverse; }
 /* The road and palms run back towards the hills, so the vehicle drives forward */
 .palm { left: var(--lane); bottom: 0; width: 80cqh; height: 120cqh; margin-left: calc(var(--at) - 40cqh); background: 50% 100% / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 240'%3E%3Cpath d='M76 240q-2-90 6-160l6 1q-6 70 0 159z' fill='%23150619'/%3E%3Cg fill='%23200b26'%3E%3Cpath d='M84 82Q50 40 8 66 46 56 84 82zM84 82Q40 66 14 116 44 82 84 82zM84 82Q62 20 30 20 62 36 84 82zM84 82Q92 24 128 14 98 40 84 82zM84 82Q118 40 156 62 118 58 84 82zM84 82Q126 70 148 114 122 84 84 82zM84 82Q58 90 52 136 66 98 84 82zM84 82Q112 92 114 134 102 100 84 82z'/%3E%3Ccircle cx='78' cy='86' r='6'/%3E%3Ccircle cx='89' cy='88' r='6'/%3E%3C/g%3E%3C/svg%3E"); animation: pass-by 4.5s linear infinite reverse; animation-delay: var(--wait); }
 .mist { inset: calc(100cqh - var(--far) - 7cqh) -10% auto; height: 17cqh; background: radial-gradient(ellipse 50% 50%, rgb(255 176 130 / .5), transparent); animation: mist 9s ease-in-out infinite alternate; }
 
-/* A vehicle on the road: a side-angle picture and its shadow */
-.rig { left: var(--lane); bottom: 0; height: var(--tall); aspect-ratio: var(--shape); translate: -50%; transform: translate3d(0, 0, var(--rest)); transform-origin: 50% 100%; visibility: hidden; }
+/* A vehicle on the road: .rig stands on the lane, .slide moves with the swipe, .ride sways */
+.rig { left: var(--lane); bottom: 0; height: var(--tall); aspect-ratio: var(--shape); translate: -50%; transform: translate3d(0, 0, var(--rest)); transform-origin: 50% 100%; }
 .rig.van { --tall: min(96cqh, var(--van-fit)); --shape: 1032 / 993; }
-.rig.van.on { animation-duration: 4.4s; }
-.rig.car { --tall: min(80cqh, var(--fit) * .86); --shape: 1200 / 857; }
-.world.on .rig.on, .world .rig.leaving { visibility: visible; }
-.rig.on { animation: arrive 3.4s var(--delay, 0s) backwards; }
-.rig.leaving { z-index: 3; animation: leave .95s cubic-bezier(.6, 0, .9, .55) forwards; }
-.ride { inset: 0; animation: cruise 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.rig.car { --tall: min(84cqh, var(--fit) * .88); --shape: 1259 / 913; }
+.fresh .rig.van { animation: arrive 3.8s backwards; }
+.slide { inset: 0; will-change: transform; transition: transform .8s cubic-bezier(.3, .75, .2, 1); }
+.car .slide { transform: translate3d(175cqw, 0, 0); }
+.held .slide { transition: none; }
+.ride { position: absolute; inset: 0; animation: cruise 7s ease-in-out infinite; transform-origin: 50% 100%; }
 .ride > * { position: absolute; }
-.ride img { inset: 0; width: 100%; height: 100%; max-width: none; filter: contrast(1.04) saturate(1.05); }
-.shadow { inset: 70% -5% -9% 1%; background: radial-gradient(ellipse 50% 50%, rgb(8 1 10 / .95) 55%, transparent); rotate: 9deg; }
-.van .shadow { inset: 82% -7% -7% -3%; rotate: 5deg; }
-.van .ride { animation-name: cruise-van; }
+.ride img { inset: 0; width: 100%; height: 100%; max-width: none; }
+.shadow { inset: 82% -7% -7% -3%; background: radial-gradient(ellipse 50% 50%, rgb(8 1 10 / .95) 55%, transparent); rotate: 5deg; }
 
-/* Film look: dark corners, and black bars at each change of vehicle */
+/* Film look: dark corners */
 .film { inset: 0 -2px; pointer-events: none; background: linear-gradient(var(--night), transparent 14%), radial-gradient(ellipse 75% 80% at 50% 50%, transparent 55%, rgb(14 3 17 / .75)), linear-gradient(transparent 72%, rgb(14 3 17 / .85)); }
-.film::before, .film::after { content: ""; position: absolute; inset: 0 0 auto; height: 11cqh; background: #0a020c; transform: scaleY(0); transform-origin: 50% 0; }
-.film::after { inset: auto 0 0; transform-origin: 50% 100%; }
-.stage.cut .film::before, .stage.cut .film::after { animation: bars 3s ease-in-out; }
-.stage.swap .camera { animation: shake .6s .5s linear; }
 
-.caption { top: .9rem; left: 1.1rem; line-height: 1.2; text-shadow: 0 1px 8px #1c0820; transition: opacity .3s, translate .3s; }
-.caption.away { opacity: 0; translate: -1.5rem 0; }
+.caption { top: .9rem; left: 1.1rem; line-height: 1.2; text-shadow: 0 1px 8px #1c0820; transition: opacity .25s; }
+.caption.away { opacity: 0; }
 .caption strong { display: block; font-size: 1.5rem; font-weight: 750; font-stretch: 85%; }
 .picker { inset: auto .75rem .75rem; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .picker button { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.5rem; padding: .3rem .8rem; font: 700 1.25rem/1 "Anek Latin", sans-serif; color: #fff; background: rgb(28 8 32 / .88); border: 2px solid #b56ab5; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
@@ -95,7 +85,7 @@ h1 { perspective: 900px; }
 .pause { z-index: 4; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; font-size: 0; background: rgb(22 5 26 / .8); border: 1px solid #d39ad3; border-radius: 50%; cursor: pointer; }
 .pause::before { content: ""; width: .7rem; height: .8rem; background: linear-gradient(90deg, #fff 35%, transparent 0 65%, #fff 0); }
 .stopped .pause::before { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.world:not(.on) .palm, .world:not(.on) .asphalt::before, .stage.stopped *, .stage.stopped *::before, .stage.stopped *::after { animation-play-state: paused; }
+.stage.stopped *, .stage.stopped *::before, .stage.stopped *::after { animation-play-state: paused; }
 
 .hero::before { content: ""; grid-area: quick-start / quick-start / text-end / quick-end; margin: .9rem .75rem 1.25rem; }
 .hero::before, .hero-text { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16); border-radius: 12px; }
@@ -110,7 +100,7 @@ h1 { perspective: 900px; }
 .extra { grid-area: extra; }
 .social { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
 .chip { display: inline-flex; align-items: center; font-weight: 650; text-decoration: none; padding: .6rem 1.1rem .55rem .8rem; border-radius: 99px; }
-.logo { display: inline-block; width: 1.5em; height: 1.5em; margin: -.3em .55em -.2em 0; vertical-align: middle; }
+.logo { display: inline-block; flex: none; width: 1.5em; height: 1.5em; margin: -.3em .55em -.2em 0; vertical-align: middle; }
 .wa, .stub .go { color: #fff; background: #0b7a43; }
 .wa:hover, .stub .go:hover { background: #086236; }
 .ig { color: #fff; background: linear-gradient(75deg, #6d2fb5, #b8257f 55%, #c9392b); }
@@ -132,15 +122,7 @@ h1 { perspective: 900px; }
   78% { transform: translate3d(0, 0, -22cqh); animation-timing-function: ease-in-out; }
   100% { transform: translate3d(0, 0, var(--rest)); }
 }
-@keyframes leave {
-  from { transform: translate3d(0, 0, var(--rest)); }
-  70% { opacity: 1; filter: blur(2px); }
-  to { transform: translate3d(0, 0, 50cqh); opacity: 0; filter: blur(8px); }
-}
-@keyframes cruise { 0%, 100% { transform: perspective(900px) rotateY(-4deg); } 25% { transform: perspective(900px) translateY(-.5%) rotate(.25deg); } 50% { transform: perspective(900px) rotateY(5deg) scale(1.02); } 75% { transform: perspective(900px) translateY(-.4%) rotate(-.25deg); } }
-@keyframes cruise-van { 0%, 100% { transform: perspective(900px) rotateY(-4deg); } 25% { transform: perspective(900px) translateY(-.5%) rotate(.25deg) scale(1.01); } 50% { transform: perspective(900px) rotateY(4deg) scale(1.02); } 75% { transform: perspective(900px) translateY(-.4%) rotate(-.25deg) scale(1.01); } }
-@keyframes bars { 0%, 45% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
-@keyframes shake { 20% { transform: translate(-7px, 4px) rotate(-.4deg) scale(1.02); } 40% { transform: translate(6px, -4px) rotate(.3deg) scale(1.02); } 60% { transform: translate(-4px, -2px) scale(1.01); } 80% { transform: translate(3px, 2px); } }
+@keyframes cruise { 0%, 100% { transform: perspective(900px) rotateY(-4deg); } 25% { transform: perspective(900px) translateY(-.5%) rotate(.25deg) scale(1.01); } 50% { transform: perspective(900px) rotateY(4deg) scale(1.02); } 75% { transform: perspective(900px) translateY(-.4%) rotate(-.25deg) scale(1.01); } }
 @keyframes arrive-gently { from { transform: translate3d(0, 0, -260cqh); opacity: 0; } 30% { opacity: 1; } to { transform: translate3d(0, 0, var(--rest)); } }
 @keyframes flash { 0%, 45% { opacity: 0; } 15%, 30%, 60% { opacity: 1; } }
 @keyframes stand { from { transform: rotateX(88deg); opacity: 0; } }
@@ -308,18 +290,20 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 }
 /* Wide screens: words on the left, the film scene on the right */
 @media (min-width: 1000px) {
-  .hero { --side: max(1.25rem, (100vw - 1195px) / 2); grid-template: 1fr auto auto auto auto 1fr / minmax(0, 47fr) minmax(0, 53fr); grid-template-areas: ". scene" "name scene" "text scene" "quick scene" "extra scene" ". scene"; min-height: max(39rem, min(100svh - 5rem, 54rem)); background: linear-gradient(90deg, transparent 20%, var(--night) 45%), var(--kolam) 0 0 / 72px, var(--night); }
+  .hero { --side: clamp(2.6rem, 4.4vw, 6rem); grid-template: minmax(1.6rem, 1fr) auto minmax(.8rem, 1fr) auto minmax(1rem, 1fr) auto auto minmax(1.6rem, 1fr) / minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: ". scene" "name scene" ". scene" "text scene" ". scene" "quick scene" "extra scene" ". scene"; min-height: max(39rem, min(100svh - 5rem, 54rem)); background: linear-gradient(90deg, transparent 20%, var(--night) 45%), var(--kolam) 0 0 / 72px, var(--night); }
   .stage { height: auto; }
   .film { background: linear-gradient(90deg, var(--night), transparent 22%), radial-gradient(ellipse 80% 85% at 50% 50%, transparent 55%, rgb(14 3 17 / .75)), linear-gradient(transparent 76%, rgb(14 3 17 / .8)); }
-  .crest { padding: 0 0 0 var(--side); text-align: left; }
-  .balaji { width: clamp(72px, 13svh, 116px); margin-inline: 0; }
-  .three-d { margin-inline: 0; font-size: clamp(2.6rem, 4.2vw, 3.7rem); }
-  .hero-text, .quick, .extra { z-index: 1; padding: 0 1.25rem 0 calc(var(--side) + 1.1rem); }
-  .hero-text { padding: .3rem 1rem 1.25rem var(--side); }
-  .hero::before { z-index: 1; grid-area: quick-start / quick-start / extra-end / quick-end; margin: 0 .75rem 0 var(--side); pointer-events: none; }
-  .quick { padding-top: 1rem; }
-  .extra { padding-bottom: 1rem; }
-  .film::before, .film::after { background: linear-gradient(90deg, var(--night), #0a020c 25%); }
+  .crest { padding: 0 var(--side); }
+  .balaji { width: clamp(84px, 16svh, 150px); }
+  .three-d { font-size: clamp(2.8rem, 4.75vw, 5.8rem); }
+  .hero-text, .quick, .extra { z-index: 1; padding: 0 var(--side); }
+  .hero::before { z-index: 0; grid-area: 1 / 1 / -1 / 2; margin: .9rem; pointer-events: none; }
+  .hero-text { text-align: center; }
+  .hero .tagline { margin-top: 0; font-size: clamp(1.6rem, 2.3vw, 2.4rem); }
+  .intro { max-width: 58ch; margin-inline: auto; font-size: clamp(1.125rem, 1.35vw, 1.4rem); }
+  .quick input, .quick .button { min-height: 3.6rem; font-size: 1.25rem; }
+  .social { margin-top: 1.1rem; }
+  .social .chip { flex: 1; justify-content: center; padding: .8rem .6rem .75rem; }
   .caption { top: 1.25rem; left: 7%; }
   .caption strong { font-size: 2.1rem; }
   .pause { top: 1.5rem; right: 1.5rem; }
@@ -390,11 +374,9 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 @media (max-width: 350px) { .fields { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rig.on, .rig.van.on { animation: arrive-gently 2.6s ease-out backwards; }
-  .world .rig.leaving, .world .rig.van.leaving { visibility: hidden; animation: none; }
-  .stage.swap .camera, .stage.cut .film::before, .stage.cut .film::after { animation: none; }
+  .fresh .rig.van { animation: arrive-gently 2.6s ease-out backwards; }
   .asphalt::before { animation-duration: 1.1s; }
-  .palm, .world.van .palm { animation-duration: 12s; animation-delay: calc(var(--wait) * 2.667); }
+  .palm { animation-duration: 12s; animation-delay: calc(var(--wait) * 2.667); }
   .ride { animation-duration: 8s; }
   .lit, .service.lit, .vehicle.lit, .safety .lit, .gallery .lit { animation-duration: 9s; }
   .mover { --rise: -5px; }
