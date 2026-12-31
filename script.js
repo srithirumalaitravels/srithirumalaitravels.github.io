@@ -194,7 +194,7 @@ viewer.addEventListener("click", event => {
   if (event.target.tagName !== "IMG") viewer.close();
 });
 
-// The small van in the header drives as the visitor scrolls
+// The small car in the header drives as the visitor scrolls
 let waiting = false;
 function drive() {
   waiting = false;
