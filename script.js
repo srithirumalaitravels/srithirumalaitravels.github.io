@@ -89,6 +89,7 @@ $("quick").addEventListener("submit", event => {
   event.preventDefault();
   const place = $("quick-place").value.trim();
   if (place) field.place.value = place;
+  field.vehicle.value = document.querySelector(".picker [aria-pressed=true]").dataset.vehicle;
   update();
   $("book").scrollIntoView();
   (place ? field.from : field.place).focus({ preventScroll: true });
@@ -294,7 +295,7 @@ showGreeting();
 addEventListener("pagehide", stopVoice);
 
 // Pause the driving scene: by button, or while it is off screen
-const scene = document.querySelector(".drive");
+const scene = document.querySelector(".stage");
 const pause = scene.querySelector(".pause");
 let paused = false, visible = true;
 const setScene = () => scene.classList.toggle("stopped", paused || !visible);
@@ -307,20 +308,39 @@ pause.addEventListener("click", () => {
 });
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; setScene(); }).observe(scene);
 
-// The highway board turns to the next temple town each time a vehicle passes
-const towns = [["திருப்பதி", "Tirupati", "Tirupati Balaji Temple"], ["பழனி", "Palani", "Palani Murugan Temple"], ["மதுரை", "Madurai", "Madurai Meenakshi Temple"], ["ராமேஸ்வரம்", "Rameswaram", "Rameswaram Temple"], ["ஸ்ரீரங்கம்", "Srirangam", "Srirangam Temple, Trichy"]];
-const sign = scene.querySelector(".sign");
-let town = 0;
-scene.querySelector(".lane").addEventListener("animationiteration", async event => {
-  if (event.animationName === "front" || event.target.tagName !== "IMG" || sign.matches(":hover, :focus")) return;
-  const flip = angles => calm.matches || !sign.animate ? null : sign.animate(angles.map(a => ({ transform: `perspective(500px) rotateX(${a}deg)` })), { duration: 220, easing: "ease-in-out", fill: "forwards" }).finished;
-  await flip([0, 90]);
-  town = (town + 1) % towns.length;
-  const [tamil, english, place] = towns[town];
-  sign.children[0].textContent = tamil;
-  sign.children[1].textContent = english;
-  sign.dataset.place = place;
-  flip([-90, 0]);
+// The van drives in first. Choosing Van or Car sends one past the camera and brings in the other
+const caption = scene.querySelector(".caption");
+const picks = scene.querySelectorAll(".picker button");
+const bookButton = document.querySelector("#quick button");
+let captionTimer = 0;
+picks.forEach(button => button.addEventListener("click", () => {
+  if (paused) pause.click();
+  if (button.getAttribute("aria-pressed") === "true") return;
+  picks.forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+  const next = scene.querySelector(`.rig.${button.dataset.show}`);
+  const last = scene.querySelector(".rig.on");
+  scene.classList.remove("cut", "swap");
+  next.classList.remove("leaving");
+  last.classList.remove("on");
+  void scene.offsetWidth; // lets the film effects start again
+  scene.classList.add("cut", "swap");
+  last.classList.add("leaving");
+  next.style.setProperty("--delay", ".55s");
+  next.classList.add("on");
+  scene.querySelectorAll(".world").forEach(w => w.classList.toggle("on", w.contains(next)));
+  field.vehicle.value = button.dataset.vehicle;
+  update();
+  bookButton.textContent = `Book the ${button.dataset.show}`;
+  caption.classList.add("away");
+  clearTimeout(captionTimer);
+  captionTimer = setTimeout(() => {
+    caption.children[0].textContent = button.dataset.name;
+    caption.children[1].textContent = button.dataset.kind;
+    caption.classList.remove("away");
+  }, 900);
+}));
+scene.addEventListener("animationend", event => {
+  if (event.animationName.startsWith("leave")) event.target.classList.remove("leaving");
 });
 
 // Phones: long place lists start short, and the bottom bar leaves while booking

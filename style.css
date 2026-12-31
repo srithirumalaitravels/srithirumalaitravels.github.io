@@ -1,4 +1,4 @@
-:root { --night: #130e3d; --indigo: #211a6b; --violet: #3b2bb3; --red: #d12b2b; --marigold: #ffc94d; --sky: #eceafb; --ink: #17133a; --p: 0; }
+:root { --night: #1c0820; --currant: #3a1040; --plum: #7a1f73; --red: #d12b2b; --marigold: #ffc94d; --sky: #f8eaf5; --ink: #250a28; --p: 0; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { font: 400 1.125rem/1.55 "Anek Latin", "Noto Serif Tamil", sans-serif; color: #fff; background: var(--night); }
@@ -6,7 +6,7 @@ img, svg { display: block; max-width: 100%; }
 ul, ol { list-style: none; padding: 0; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
-.ticket :focus-visible { outline-color: var(--violet); }
+.ticket :focus-visible { outline-color: var(--plum); }
 .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 .block { padding-block: clamp(3.5rem, 8vw, 7rem); }
 .skip { position: absolute; left: -999px; }
@@ -15,58 +15,87 @@ a { color: inherit; }
 h1, h2, h3, blockquote { font-stretch: 80%; line-height: 1.05; }
 h2 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 780; letter-spacing: -.015em; max-width: 21ch; text-wrap: balance; }
 h3 { font-size: 1.75rem; font-weight: 720; }
-.sub { max-width: 54ch; margin: 1rem 0 clamp(2rem, 4vw, 3rem); font-size: 1.25rem; color: #d9d5f7; }
+.sub { max-width: 54ch; margin: 1rem 0 clamp(2rem, 4vw, 3rem); font-size: 1.25rem; color: #eedcee; }
 .tamil { font-family: "Noto Serif Tamil", serif; font-weight: 900; }
 
-.button { position: relative; display: inline-block; font: 650 1.125rem/1.2 "Anek Latin", sans-serif; color: #1a1250; background: var(--marigold); border: 0; border-radius: 6px; padding: .95rem 1.5rem .85rem; text-align: center; text-decoration: none; cursor: pointer; transition: background .15s, transform .15s; }
+.button { position: relative; display: inline-block; font: 650 1.125rem/1.2 "Anek Latin", sans-serif; color: #2a0a2e; background: var(--marigold); border: 0; border-radius: 6px; padding: .95rem 1.5rem .85rem; text-align: center; text-decoration: none; cursor: pointer; transition: background .15s, transform .15s; }
 .button:hover { background: #fff; }
 .button:active { transform: translateY(2px); }
 .button.small { padding: .7rem 1.1rem .6rem; }
 
 /* Header with a van that follows the visitor's scroll */
-.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.75rem; padding: .7rem max(1.25rem, (100% - 1180px) / 2) 1.6rem; color: #fff; background: #0f0a33; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.75rem; padding: .7rem max(1.25rem, (100% - 1180px) / 2) 1.6rem; color: #fff; background: #16051a; }
 .brand { margin-right: auto; text-decoration: none; line-height: 1.1; }
 .brand strong { font-size: 1.35rem; font-weight: 750; font-stretch: 85%; }
 nav { display: flex; gap: 1.5rem; }
 nav a { text-decoration: none; font-weight: 550; padding-block: .5rem; }
 nav a:hover { text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; text-underline-offset: .35em; }
-.menu { display: none; font: 600 1.05rem "Anek Latin", sans-serif; color: #fff; background: none; border: 2px solid #7a6fe0; border-radius: 6px; padding: .55rem .9rem; }
-.road-line { position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg, var(--marigold) calc(var(--p) * 100%), #3f3590 0); }
+.menu { display: none; font: 600 1.05rem "Anek Latin", sans-serif; color: #fff; background: none; border: 2px solid #b56ab5; border-radius: 6px; padding: .55rem .9rem; }
+.road-line { position: absolute; inset: auto 0 0; height: 4px; background: linear-gradient(90deg, var(--marigold) calc(var(--p) * 100%), #6a2c6c 0); }
 .road-line svg { position: absolute; bottom: 1px; left: calc(var(--p) * (100% - 32px)); width: 32px; }
 .road-line .beam, .go .beam { display: none; }
 
-/* Home: the two vehicles at the sides, the name between them, a temple route below */
-.hero { --x: 0; --y: 1; position: relative; isolation: isolate; display: grid; grid-template: auto auto auto auto auto / minmax(0, 1fr); grid-template-areas: "name" "scene" "quick" "extra" "text"; background: var(--kolam) 50% 0 / 72px, radial-gradient(circle at 50% 30%, #35279f, #130e3d 65%); overflow: hidden;
+/* Home: the name and quick booking on one side, a film scene with the chosen vehicle on the other */
+.hero { --x: 0; --y: 1; position: relative; isolation: isolate; display: grid; grid-template: auto auto auto auto auto / minmax(0, 1fr); grid-template-areas: "name" "scene" "quick" "extra" "text"; background: linear-gradient(transparent 6rem, var(--night) 14rem), var(--kolam) 50% 0 / 72px, var(--night); overflow: hidden;
   --kolam: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 72' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='1.5'%3E%3Cpath d='M36 4Q52 20 68 36 52 52 36 68 20 52 4 36 20 20 36 4zM0 0Q18 18 36 0M36 72Q54 54 72 72M0 72Q18 54 36 72M36 0Q54 18 72 0'/%3E%3Cg fill='%23fff' fill-opacity='.16' stroke='none'%3E%3Ccircle cx='36' cy='36' r='2.500'/%3E%3Ccircle cx='0' cy='36' r='2'/%3E%3Ccircle cx='72' cy='36' r='2'/%3E%3Ccircle cx='36' cy='0' r='2'/%3E%3Ccircle cx='36' cy='72' r='2'/%3E%3C/g%3E%3C/svg%3E"); }
-.crest { grid-area: name; z-index: 1; padding: .75rem 1.25rem 1rem; text-align: center; pointer-events: none; }
+.crest { grid-area: name; z-index: 1; padding: .75rem 1.25rem .5rem; text-align: center; pointer-events: none; }
 .balaji { width: 84px; margin: 0 auto .35rem; filter: drop-shadow(0 0 18px rgb(255 200 90 / .6)); }
 h1 { perspective: 900px; }
 
-.drive { grid-area: scene; position: relative; height: clamp(20.5rem, 100svh - 29.5rem, 40rem); }
-.photo { --cut: 16%; position: absolute; inset: 0 auto 9.5rem 0; width: 54.5%; background: #ffd15c; clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
-.photo.right { inset: 0 0 9.5rem auto; clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%); }
-.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; clip-path: polygon(0 0, calc(100% - 5px) 0, calc(100% - var(--cut) - 5px) 100%, 0 100%); }
-.photo.right img { object-position: 55% 72%; clip-path: polygon(calc(var(--cut) + 5px) 0, 100% 0, 100% 100%, 5px 100%); }
-.card { position: absolute; bottom: 10.1rem; left: .75rem; padding: .5rem .8rem .45rem; line-height: 1.25; text-decoration: none; background: rgb(15 10 51 / .78); border: 1px solid rgb(255 255 255 / .3); border-radius: 10px; }
-.card.right { left: auto; right: .75rem; text-align: right; }
-.card strong { display: block; font-size: 1.125rem; font-stretch: 85%; }
-.card span { font-weight: 650; color: #ffd873; text-decoration: underline; text-underline-offset: .2em; }
-.card:hover { background: #0f0a33; }
-.ride { --h: 9.5rem; position: absolute; inset: auto 0 0; height: var(--h); display: grid; grid-template-columns: 11fr 13fr; background: linear-gradient(#1d1460, #7a3f9f 18%, #f0996b 31%, #231a66 31.5%, #0d0830); border-top: 5px solid #ffd15c; overflow: hidden; }
-.sign { position: relative; z-index: 3; align-self: center; margin-left: .75rem; padding: .6rem .4rem .5rem; line-height: 1.25; text-align: center; text-decoration: none; background: #0b6b45; border-radius: 9px; box-shadow: inset 0 0 0 3px #0b6b45, inset 0 0 0 5px #fff, 0 6px 14px rgb(5 2 24 / .6); }
-.sign:hover { background: #085236; }
-.sign > * { display: block; }
-.sign b { font: 700 1.2rem/1.5 "Nirmala UI", "Noto Sans Tamil", sans-serif; white-space: nowrap; }
-.sign strong { font-size: 1.2rem; font-stretch: 85%; }
-.sign span { font-weight: 650; color: #ffe08a; text-decoration: underline; text-underline-offset: .2em; }
-/* A real perspective road: both vehicles drive out of the distance towards the visitor */
-.lane { position: relative; overflow: hidden; perspective: 150px; perspective-origin: 50% 31%; }
-.lane i { position: absolute; left: 50%; bottom: 0; width: 15rem; height: 1800px; margin-left: -7.5rem; background: #0a0624; border: solid #fff; border-width: 0 5px; transform: rotateX(90deg); transform-origin: 50% 100%; overflow: hidden; }
-.lane i::before { content: ""; position: absolute; inset: -200px 0 0; background: linear-gradient(#ffd15c 50%, transparent 0) 50% 100% / 9px 200px repeat-y; }
-.lane img { position: absolute; bottom: .3rem; left: 50%; width: auto; max-width: none; height: calc(var(--h) * var(--tall)); transform: translate3d(calc(-50% + var(--side)), 0, var(--z)); transform-origin: 50% 100%; }
-.lane .van { --tall: .8; --side: -2.1rem; --z: -20px; z-index: 2; }
-.lane .car { --tall: .62; --side: 2.8rem; --z: -110px; }
-.pause { position: absolute; z-index: 4; right: .5rem; bottom: .5rem; font: 600 1rem "Anek Latin", sans-serif; color: #fff; background: rgb(12 8 41 / .85); border: 1px solid #a79ff0; border-radius: 6px; padding: .45rem .8rem .35rem; cursor: pointer; }
+/* All sizes inside the scene follow its height (cqh), so phones and computers show the same picture */
+.stage { --far: 54cqh; --rest: -32cqh; --near: .7377; --mid: 53%; --fit: 98cqw; --van-fit: 114cqw; grid-area: scene; position: relative; height: clamp(21rem, 100svh - 23.5rem, 38rem); container-type: size; overflow: hidden; background: #1b0a1f; }
+.stage > *, .camera > *, .world > *, .rig > * { position: absolute; }
+.camera, .sky { inset: 0; }
+.sky { bottom: var(--far); background: radial-gradient(ellipse 60% 55% at 50% 100%, #ffd08a, rgb(255 150 90 / .55) 35%, transparent), linear-gradient(#1c0820, #4b1550 38%, #a8336b 72%, #f08a5a); }
+.skyline { inset: auto 0 calc(var(--far) - .5px); width: 100%; max-width: none; height: 32cqh; transform-origin: 50% 100%; }
+.ground { inset: calc(100cqh - var(--far)) 0 0; background: linear-gradient(#6d2a55, #2a0f2f 16%, #17071b); }
+/* Each vehicle has its own road, matched to the angle of its picture; both come from the left */
+.world { --lane: calc(var(--end) - (var(--end) - var(--mid)) / var(--near)); inset: 0; perspective: 90cqh; perspective-origin: var(--end) calc(100cqh - var(--far)); visibility: hidden; opacity: 0; transition: opacity .35s .6s, visibility 0s .95s; }
+.world.van { --end: calc(var(--mid) - 52cqh); }
+.world.car { --end: 14%; }
+.world.on { visibility: visible; opacity: 1; transition: opacity .35s .6s, visibility 0s .5s; }
+.asphalt { left: var(--lane); bottom: 0; width: 190cqh; height: 620cqh; margin-left: -137cqh; background: linear-gradient(#7d3a63, #2a1a2e 30%, #1d1320); border: solid #f4e9f2; border-width: 0 3cqh; transform: rotateX(90deg); transform-origin: 50% 100%; overflow: hidden; }
+.asphalt::before { content: ""; position: absolute; inset: -60cqh 0 0; background: linear-gradient(#ffd15c 50%, transparent 0) 50% 100% / 4cqh 60cqh repeat-y; animation: road .42s linear infinite reverse; }
+.asphalt::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent 52%, rgb(255 170 110 / .3) 72%, transparent 92%); }
+/* The road and palms run back towards the hills, so the vehicle drives forward */
+.palm { left: var(--lane); bottom: 0; width: 80cqh; height: 120cqh; margin-left: calc(var(--at) - 40cqh); background: 50% 100% / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 240'%3E%3Cpath d='M76 240q-2-90 6-160l6 1q-6 70 0 159z' fill='%23150619'/%3E%3Cg fill='%23200b26'%3E%3Cpath d='M84 82Q50 40 8 66 46 56 84 82zM84 82Q40 66 14 116 44 82 84 82zM84 82Q62 20 30 20 62 36 84 82zM84 82Q92 24 128 14 98 40 84 82zM84 82Q118 40 156 62 118 58 84 82zM84 82Q126 70 148 114 122 84 84 82zM84 82Q58 90 52 136 66 98 84 82zM84 82Q112 92 114 134 102 100 84 82z'/%3E%3Ccircle cx='78' cy='86' r='6'/%3E%3Ccircle cx='89' cy='88' r='6'/%3E%3C/g%3E%3C/svg%3E"); animation: pass-by 4.5s linear infinite reverse; animation-delay: var(--wait); }
+.mist { inset: calc(100cqh - var(--far) - 7cqh) -10% auto; height: 17cqh; background: radial-gradient(ellipse 50% 50%, rgb(255 176 130 / .5), transparent); animation: mist 9s ease-in-out infinite alternate; }
+
+/* A vehicle on the road: a side-angle picture and its shadow */
+.rig { left: var(--lane); bottom: 0; height: var(--tall); aspect-ratio: var(--shape); translate: -50%; transform: translate3d(0, 0, var(--rest)); transform-origin: 50% 100%; visibility: hidden; }
+.rig.van { --tall: min(96cqh, var(--van-fit)); --shape: 1032 / 993; }
+.rig.van.on { animation-duration: 4.4s; }
+.rig.car { --tall: min(80cqh, var(--fit) * .86); --shape: 1200 / 857; }
+.world.on .rig.on, .world .rig.leaving { visibility: visible; }
+.rig.on { animation: arrive 3.4s var(--delay, 0s) backwards; }
+.rig.leaving { z-index: 3; animation: leave .95s cubic-bezier(.6, 0, .9, .55) forwards; }
+.ride { inset: 0; animation: cruise 7s ease-in-out infinite; transform-origin: 50% 100%; }
+.ride > * { position: absolute; }
+.ride img { inset: 0; width: 100%; height: 100%; max-width: none; filter: contrast(1.04) saturate(1.05); }
+.shadow { inset: 70% -5% -9% 1%; background: radial-gradient(ellipse 50% 50%, rgb(8 1 10 / .95) 55%, transparent); rotate: 9deg; }
+.van .shadow { inset: 82% -7% -7% -3%; rotate: 5deg; }
+.van .ride { animation-name: cruise-van; }
+
+/* Film look: dark corners, and black bars at each change of vehicle */
+.film { inset: 0 -2px; pointer-events: none; background: linear-gradient(var(--night), transparent 14%), radial-gradient(ellipse 75% 80% at 50% 50%, transparent 55%, rgb(14 3 17 / .75)), linear-gradient(transparent 72%, rgb(14 3 17 / .85)); }
+.film::before, .film::after { content: ""; position: absolute; inset: 0 0 auto; height: 11cqh; background: #0a020c; transform: scaleY(0); transform-origin: 50% 0; }
+.film::after { inset: auto 0 0; transform-origin: 50% 100%; }
+.stage.cut .film::before, .stage.cut .film::after { animation: bars 3s ease-in-out; }
+.stage.swap .camera { animation: shake .6s .5s linear; }
+
+.caption { top: .9rem; left: 1.1rem; line-height: 1.2; text-shadow: 0 1px 8px #1c0820; transition: opacity .3s, translate .3s; }
+.caption.away { opacity: 0; translate: -1.5rem 0; }
+.caption strong { display: block; font-size: 1.5rem; font-weight: 750; font-stretch: 85%; }
+.picker { inset: auto .75rem .75rem; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.picker button { display: flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.5rem; padding: .3rem .8rem; font: 700 1.25rem/1 "Anek Latin", sans-serif; color: #fff; background: rgb(28 8 32 / .88); border: 2px solid #b56ab5; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.picker button:hover { background: #4a1a50; }
+.picker button:active { transform: scale(.97); }
+.picker button[aria-pressed=true] { color: #2a0a2e; background: var(--marigold); border-color: #fff3cf; }
+.picker img { height: 2.6rem; width: auto; }
+.pause { z-index: 4; top: .9rem; right: .9rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; font-size: 0; background: rgb(22 5 26 / .8); border: 1px solid #d39ad3; border-radius: 50%; cursor: pointer; }
+.pause::before { content: ""; width: .7rem; height: .8rem; background: linear-gradient(90deg, #fff 35%, transparent 0 65%, #fff 0); }
+.stopped .pause::before { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.world:not(.on) .palm, .world:not(.on) .asphalt::before, .stage.stopped *, .stage.stopped *::before, .stage.stopped *::after { animation-play-state: paused; }
 
 .hero::before { content: ""; grid-area: quick-start / quick-start / text-end / quick-end; margin: .9rem .75rem 1.25rem; }
 .hero::before, .hero-text { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .16); border-radius: 12px; }
@@ -87,41 +116,32 @@ h1 { perspective: 900px; }
 .ig { color: #fff; background: linear-gradient(75deg, #6d2fb5, #b8257f 55%, #c9392b); }
 .ig:hover { background: linear-gradient(75deg, #57249a, #991c69 55%, #ab2d21); }
 .defs { position: absolute; }
-/* The small road runs on every phone. Battery saver on Android asks for less motion, so those phones get a gentle version (see the end of this file) */
-.lane i::before { animation: road .5s linear infinite; }
-.lane img { animation: arrive 9s infinite, front 9s infinite; will-change: transform; }
-.lane .car { animation-delay: -4.5s; }
 @media (prefers-reduced-motion: no-preference) {
-  .photo.left { animation: from-left 1s cubic-bezier(.15, .8, .3, 1) backwards; }
-  .photo.right { animation: from-right 1s cubic-bezier(.15, .8, .3, 1) backwards; }
-  .photo img { animation: closer 14s ease-in-out infinite alternate; }
-  .photo.right img { animation-delay: -7s; }
+  .skyline { animation: nearer 24s ease-in-out infinite alternate; }
   .speaking .waves { animation: flash 1s infinite; }
   .three-d { animation: stand 1.2s .2s cubic-bezier(.2, .9, .3, 1.15) backwards; }
   .balaji { animation: appear 1.2s ease-out backwards; }
 }
-.drive.stopped *, .drive.stopped .lane i::before { animation-play-state: paused; }
-@keyframes from-left { from { transform: translateX(-100%); } }
-@keyframes from-right { from { transform: translateX(100%); } }
-@keyframes closer { from { object-view-box: inset(0); } to { object-view-box: inset(9% 7% 5%); } }
-@keyframes road { to { transform: translateY(200px); } }
+@keyframes road { to { transform: translateY(60cqh); } }
+@keyframes pass-by { from { transform: translate3d(0, 0, -600cqh); opacity: 0; } 12% { opacity: 1; } to { transform: translate3d(0, 0, 60cqh); opacity: 1; } }
+@keyframes mist { from { transform: translateX(-4%); } to { transform: translateX(4%); opacity: .7; } }
+@keyframes nearer { to { transform: scale(1.12); } }
 @keyframes arrive {
-  0% { transform: translate3d(calc(-50% + var(--side)), 0, -1800px); opacity: 0; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  8% { opacity: 1; }
-  44% { transform: translate3d(calc(-50% + var(--side)), 0, -28px); animation-timing-function: linear; }
-  72% { transform: translate3d(calc(-50% + var(--side)), 0, -4px); opacity: 1; animation-timing-function: cubic-bezier(.6, 0, .9, .6); }
-  88% { transform: translate3d(calc(-50% + var(--side) * 2.2), 0, 100px); opacity: 1; }
-  89%, 100% { transform: translate3d(calc(-50% + var(--side) * 2.2), 0, 100px); opacity: 0; }
+  0% { transform: translate3d(0, 0, -590cqh); opacity: 0; animation-timing-function: cubic-bezier(.3, .3, .2, 1); }
+  9% { opacity: 1; }
+  78% { transform: translate3d(0, 0, -22cqh); animation-timing-function: ease-in-out; }
+  100% { transform: translate3d(0, 0, var(--rest)); }
 }
-/* Whichever vehicle is nearer is drawn in front; kept apart so phones can run the movement smoothly */
-@keyframes front { 0%, 44% { z-index: 1; } 45%, 100% { z-index: 2; } }
-@keyframes arrive-gently {
-  0% { transform: translate3d(calc(-50% + var(--side)), 0, -900px); opacity: 0; animation-timing-function: cubic-bezier(.2, .6, .3, 1); }
-  10% { opacity: 1; }
-  55% { transform: translate3d(calc(-50% + var(--side)), 0, -28px); opacity: 1; animation-timing-function: linear; }
-  82% { transform: translate3d(calc(-50% + var(--side)), 0, -10px); opacity: 1; }
-  92%, 100% { transform: translate3d(calc(-50% + var(--side)), 0, -4px); opacity: 0; }
+@keyframes leave {
+  from { transform: translate3d(0, 0, var(--rest)); }
+  70% { opacity: 1; filter: blur(2px); }
+  to { transform: translate3d(0, 0, 50cqh); opacity: 0; filter: blur(8px); }
 }
+@keyframes cruise { 0%, 100% { transform: perspective(900px) rotateY(-4deg); } 25% { transform: perspective(900px) translateY(-.5%) rotate(.25deg); } 50% { transform: perspective(900px) rotateY(5deg) scale(1.02); } 75% { transform: perspective(900px) translateY(-.4%) rotate(-.25deg); } }
+@keyframes cruise-van { 0%, 100% { transform: perspective(900px) rotateY(-4deg); } 25% { transform: perspective(900px) translateY(-.5%) rotate(.25deg) scale(1.01); } 50% { transform: perspective(900px) rotateY(4deg) scale(1.02); } 75% { transform: perspective(900px) translateY(-.4%) rotate(-.25deg) scale(1.01); } }
+@keyframes bars { 0%, 45% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes shake { 20% { transform: translate(-7px, 4px) rotate(-.4deg) scale(1.02); } 40% { transform: translate(6px, -4px) rotate(.3deg) scale(1.02); } 60% { transform: translate(-4px, -2px) scale(1.01); } 80% { transform: translate(3px, 2px); } }
+@keyframes arrive-gently { from { transform: translate3d(0, 0, -260cqh); opacity: 0; } 30% { opacity: 1; } to { transform: translate3d(0, 0, var(--rest)); } }
 @keyframes flash { 0%, 45% { opacity: 0; } 15%, 30%, 60% { opacity: 1; } }
 @keyframes stand { from { transform: rotateX(88deg); opacity: 0; } }
 @keyframes appear { from { opacity: 0; } }
@@ -131,9 +151,9 @@ h1 { perspective: 900px; }
 .three-d::before { content: attr(data-text); content: attr(data-text) / ""; position: absolute; z-index: -1; inset: 0; padding: inherit; color: #a35c0c; text-shadow:
   calc(var(--x) * .012em) calc(var(--y) * .012em) #a35c0c, calc(var(--x) * .024em) calc(var(--y) * .024em) #96520a, calc(var(--x) * .036em) calc(var(--y) * .036em) #8a4a09, calc(var(--x) * .048em) calc(var(--y) * .048em) #7d4208,
   calc(var(--x) * .06em) calc(var(--y) * .06em) #703a07, calc(var(--x) * .072em) calc(var(--y) * .072em) #633206, calc(var(--x) * .084em) calc(var(--y) * .084em) #552a05, calc(var(--x) * .1em) calc(var(--y) * .16em) .08em rgb(20 0 4 / .75); }
-h1 .english { display: block; text-shadow: 0 2px 10px rgb(15 10 51 / .75); margin-top: .2em; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 720; }
+h1 .english { display: block; text-shadow: 0 2px 10px rgb(22 5 26 / .75); margin-top: .2em; font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 720; }
 
-.promise { background: var(--indigo); padding-block: clamp(3rem, 6vw, 5rem); }
+.promise { background: var(--currant); padding-block: clamp(3rem, 6vw, 5rem); }
 .promise .wrap { display: grid; grid-template-columns: 7fr 5fr; gap: 2rem 4rem; align-items: start; }
 blockquote { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 720; line-height: 1.12; text-wrap: balance; }
 .promise p + p { margin-top: .75rem; }
@@ -149,20 +169,20 @@ blockquote { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 720; line-heigh
 .more { display: inline-block; margin-top: .75rem; font-weight: 650; text-decoration: underline; text-decoration-color: var(--marigold); text-decoration-thickness: 3px; text-underline-offset: .3em; }
 
 /* Destination board */
-.trips { background: var(--indigo); }
-.board { position: sticky; top: 5.6rem; z-index: 2; display: flex; align-items: center; gap: 1rem 1.5rem; padding: 1rem 1.25rem; background: #0a0624; border: 3px solid #5a4dc4; border-radius: 10px; box-shadow: 0 14px 24px var(--indigo); }
+.trips { background: var(--currant); }
+.board { position: sticky; top: 5.6rem; z-index: 2; display: flex; align-items: center; gap: 1rem 1.5rem; padding: 1rem 1.25rem; background: #120316; border: 3px solid #8f4391; border-radius: 10px; box-shadow: 0 14px 24px var(--currant); }
 .led { flex: 1; min-width: 0; overflow: hidden; color: var(--marigold); }
 #board-place { font-size: clamp(1.7rem, 5vw, 3.6rem); font-weight: 700; font-stretch: 90%; line-height: 1.1; padding-top: .08em; }
 .led p { -webkit-mask: radial-gradient(circle, #000 55%, rgb(0 0 0 / .7) 85%) 0 0 / 3px 3px; mask: radial-gradient(circle, #000 55%, rgb(0 0 0 / .7) 85%) 0 0 / 3px 3px; }
 #board-note { color: #ffd98a; -webkit-mask: none; mask: none; }
 .routes { margin-top: 2.5rem; display: grid; gap: 3rem; }
-.route > p { margin: .4rem 0 1rem; color: #d9d5f7; }
+.route > p { margin: .4rem 0 1rem; color: #eedcee; }
 .route h3 { font-size: 2.1rem; }
 .route ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: .25rem 1.25rem; }
 .route li { display: grid; }
-.route button { font: inherit; line-height: 1.3; color: #d9d5f7; text-align: left; background: none; border: 0; border-left: 4px solid #5a4dc4; padding: .65rem .5rem .6rem .9rem; cursor: pointer; transition: border-color .15s, background .15s; }
+.route button { font: inherit; line-height: 1.3; color: #eedcee; text-align: left; background: none; border: 0; border-left: 4px solid #8f4391; padding: .65rem .5rem .6rem .9rem; cursor: pointer; transition: border-color .15s, background .15s; }
 .route strong { display: block; font-size: 1.25rem; font-weight: 650; font-stretch: 88%; color: #fff; }
-.route button:hover { border-color: var(--marigold); background: #33289a; }
+.route button:hover { border-color: var(--marigold); background: #5a2160; }
 .route button[aria-pressed=true] { border-color: var(--marigold); background: var(--marigold); color: var(--ink); }
 .route button[aria-pressed=true] strong { color: var(--ink); }
 
@@ -178,7 +198,7 @@ blockquote { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 720; line-heigh
 .vehicle li { padding-left: 1.5rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m2 8 4 4 8-9' fill='none' stroke='%23ffc94d' stroke-width='2.500'/%3E%3C/svg%3E") 0 .4em / 1rem no-repeat; }
 .vehicle .button { margin-top: auto; }
 
-.safety, #gallery { background: var(--indigo); }
+.safety, #gallery { background: var(--currant); }
 .safety ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .safety svg { width: 4rem; fill: none; stroke: var(--marigold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
 .safety h3 { margin-block: .75rem .4rem; }
@@ -187,13 +207,13 @@ blockquote { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 720; line-heigh
 .ticket { color: var(--ink); display: grid; grid-template-columns: 3fr 2fr; }
 .fields, .stub { background: #fff; padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 14px; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem 1rem; align-content: start; }
-.stub { display: flex; flex-direction: column; border-left: 3px dashed var(--violet); }
+.stub { display: flex; flex-direction: column; border-left: 3px dashed var(--plum); }
 .full { grid-column: 1 / -1; }
 label, .label { font-weight: 600; }
-input, select { display: block; width: 100%; min-width: 0; height: 3.3rem; margin-top: .25rem; padding: 0 .9rem; font: 400 1.125rem "Anek Latin", sans-serif; color: var(--ink); background: #f6f5fe; border: 2px solid #7d74b8; border-radius: 6px; }
-input::placeholder { color: #5b5687; opacity: 1; }
+input, select { display: block; width: 100%; min-width: 0; height: 3.3rem; margin-top: .25rem; padding: 0 .9rem; font: 400 1.125rem "Anek Latin", sans-serif; color: var(--ink); background: #fdf6fc; border: 2px solid #94689a; border-radius: 6px; }
+input::placeholder { color: #6b4a6f; opacity: 1; }
 input[aria-invalid=true] { border-color: var(--red); background: #fff1f0; }
-.days { font-weight: 600; color: var(--violet); }
+.days { font-weight: 600; color: var(--plum); }
 pre { flex: 1; margin: .5rem 0 1.25rem; padding: 1rem 1.1rem; font: inherit; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--sky); border-radius: 16px 16px 16px 4px; }
 .go { overflow: hidden; }
 .stub .ig { margin-top: .75rem; }
@@ -215,33 +235,33 @@ pre { flex: 1; margin: .5rem 0 1.25rem; padding: 1rem 1.1rem; font: inherit; lin
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .3, 1); }
 .gallery button:hover img { transform: scale(1.05); }
 dialog { margin: auto; padding: 0; border: 0; background: none; max-width: 94vw; }
-dialog::backdrop { background: rgb(10 6 36 / .94); }
+dialog::backdrop { background: rgb(18 4 21 / .94); }
 dialog img { max-height: 82svh; border-radius: 8px; }
 dialog button { display: block; margin: 0 0 .75rem auto; font: 600 1.05rem "Anek Latin", sans-serif; color: var(--ink); background: var(--marigold); border: 0; border-radius: 6px; padding: .65rem 1.2rem; cursor: pointer; }
 
-footer { background: #0a0624; padding-block: 3.5rem; }
+footer { background: #120316; padding-block: 3.5rem; }
 footer .tamil { font-size: clamp(2.6rem, 8vw, 5rem); line-height: 1.25; }
 footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 
 /* Welcome voice: stays in the corner of the screen */
 .voice { position: fixed; z-index: 4; right: 1rem; bottom: 1rem; display: flex; align-items: flex-end; gap: .6rem; pointer-events: none; }
 .voice > * { pointer-events: auto; }
-#voice-box { width: min(19rem, 100vw - 7rem); padding: .9rem 1rem; background: #0f0a33; border: 1px solid #7a6fe0; border-radius: 14px; box-shadow: 0 10px 30px rgb(5 2 24 / .6); }
+#voice-box { width: min(19rem, 100vw - 7rem); padding: .9rem 1rem; background: #16051a; border: 1px solid #b56ab5; border-radius: 14px; box-shadow: 0 10px 30px rgb(12 2 14 / .6); }
 #voice-box[hidden] { display: none; }
 #voice-box p { font: 550 1.0625rem/1.4 "Anek Latin", "Nirmala UI", "Noto Sans Tamil", sans-serif; }
 #voice-box small { display: block; font-size: 1rem; font-weight: 400; color: #ffe09a; }
-#voice-lang { display: inline-block; width: auto; height: 2.75rem; margin: .7rem .5rem 0 0; padding: 0 .5rem; font-size: 1rem; color: #fff; background: var(--indigo); border-color: #5a4dc4; }
-#voice-close { height: 2.75rem; padding: 0 .9rem; font: 600 1rem "Anek Latin", sans-serif; color: #fff; background: none; border: 2px solid #5a4dc4; border-radius: 6px; cursor: pointer; }
-#speak { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; color: #1a1250; background: var(--marigold); border: 3px solid #0f0a33; border-radius: 50%; cursor: pointer; box-shadow: 0 6px 18px rgb(5 2 24 / .6); }
+#voice-lang { display: inline-block; width: auto; height: 2.75rem; margin: .7rem .5rem 0 0; padding: 0 .5rem; font-size: 1rem; color: #fff; background: var(--currant); border-color: #8f4391; }
+#voice-close { height: 2.75rem; padding: 0 .9rem; font: 600 1rem "Anek Latin", sans-serif; color: #fff; background: none; border: 2px solid #8f4391; border-radius: 6px; cursor: pointer; }
+#speak { flex: none; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; color: #2a0a2e; background: var(--marigold); border: 3px solid #16051a; border-radius: 50%; cursor: pointer; box-shadow: 0 6px 18px rgb(12 2 14 / .6); }
 #speak:hover { background: #fff; }
 #speak svg { width: 1.8rem; }
 
 /* A gold light travels around the edge of each card. Only cards on screen are animated, to stay light on phones */
 @property --turn { syntax: "<angle>"; inherits: true; initial-value: 40deg; }
-.vehicle, .service, .safety li, .board, .hero::before { --fill: #231f4b; --edge: #5a4dc4; border: 3px solid transparent; box-shadow: 0 0 20px rgb(255 190 70 / .22); background: linear-gradient(var(--fill), var(--fill)) padding-box, conic-gradient(from var(--turn), var(--edge) 0 45%, #ffb52e 70%, #fffbe8 82%, #ffb52e 87%, var(--edge) 93%) border-box; }
-.safety li { --fill: #302a75; }
-.board { --fill: #0a0624; border-width: 3px; }
-.hero::before { --fill: #261d6c; }
+.vehicle, .service, .safety li, .board, .hero::before { --fill: #2e1033; --edge: #8f4391; border: 3px solid transparent; box-shadow: 0 0 20px rgb(255 190 70 / .22); background: linear-gradient(var(--fill), var(--fill)) padding-box, conic-gradient(from var(--turn), var(--edge) 0 45%, #ffb52e 70%, #fffbe8 82%, #ffb52e 87%, var(--edge) 93%) border-box; }
+.safety li { --fill: #4a1a50; }
+.board { --fill: #120316; border-width: 3px; }
+.hero::before { --fill: #331038; }
 .service > div { background: none; border: 0; }
 .service:hover > div { background: rgb(255 255 255 / .1); }
 .lit { animation: turn 5s linear infinite; }
@@ -284,37 +304,26 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   .route ul { grid-template-columns: 1fr 1fr; }
   .safety ul { grid-template-columns: 1fr 1fr; }
   .ticket { grid-template-columns: 1fr; }
-  .stub { border-left: 0; border-top: 3px dashed var(--violet); }
+  .stub { border-left: 0; border-top: 3px dashed var(--plum); }
 }
-/* Wide screens: tall photos at both sides, everything else between them */
+/* Wide screens: words on the left, the film scene on the right */
 @media (min-width: 1000px) {
-  .hero { grid-template: 1fr auto auto auto auto 1fr 7.5rem / minmax(0, 1fr) minmax(0, 33rem) minmax(0, 1fr); grid-template-areas: ". . ." ". name ." ". text ." ". quick ." ". extra ." ". . ." ". . ."; min-height: max(40rem, min(100svh - 5rem, 56rem)); }
-  .drive { grid-area: 1 / 1 / -1 / -1; height: auto; }
-  .photo { --cut: 24%; inset: 0 auto 7.5rem 0; width: max(31%, 50% - 21rem); }
-  .photo.right { inset: 0 0 7.5rem auto; clip-path: polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%); }
-  .photo.right img { object-position: 45% 70%; clip-path: polygon(5px 0, 100% 0, 100% 100%, calc(var(--cut) + 5px) 100%); }
-  .card { bottom: 8.6rem; left: 1.25rem; padding: .7rem 1.1rem .6rem; }
-  .card.right { right: 1.25rem; }
-  .card strong { font-size: 1.5rem; }
-  .crest { padding: .5rem 0 0; }
-  .balaji { width: clamp(72px, 12svh, 120px); }
-  .three-d { font-size: clamp(2.9rem, min(4.6vw, 10svh), 4.7rem); }
-  .hero-text, .quick, .extra { z-index: 1; padding: 0 1.5rem; }
-  .hero-text { text-align: center; padding-bottom: .7rem; }
-  .hero-text .tagline { margin-top: .5rem; }
-  .hero::before { z-index: 1; grid-area: quick-start / quick-start / extra-end / quick-end; margin: 0; pointer-events: none; }
-  .quick { padding-top: .8rem; }
-  .extra { padding-bottom: .8rem; }
-  .extra .social { margin-top: .75rem; }
-  .ride { --h: 7.5rem; grid-template-columns: 17rem 34rem; justify-content: center; gap: 4rem; }
-  .sign { margin: 0; padding: .55rem 1rem .4rem; line-height: 1.15; }
-  .pause { right: auto; left: 1.25rem; }
-  .sign b { font-size: 1.35rem; line-height: 1.35; }
-  .sign strong { font-size: 1.25rem; }
-  .lane { overflow: visible; }
-  .lane i { width: 34rem; margin-left: -17rem; }
-  .lane .van { --tall: .86; --side: -7rem; }
-  .lane .car { --tall: .7; --side: 7rem; }
+  .hero { --side: max(1.25rem, (100vw - 1195px) / 2); grid-template: 1fr auto auto auto auto 1fr / minmax(0, 47fr) minmax(0, 53fr); grid-template-areas: ". scene" "name scene" "text scene" "quick scene" "extra scene" ". scene"; min-height: max(39rem, min(100svh - 5rem, 54rem)); background: linear-gradient(90deg, transparent 20%, var(--night) 45%), var(--kolam) 0 0 / 72px, var(--night); }
+  .stage { height: auto; }
+  .film { background: linear-gradient(90deg, var(--night), transparent 22%), radial-gradient(ellipse 80% 85% at 50% 50%, transparent 55%, rgb(14 3 17 / .75)), linear-gradient(transparent 76%, rgb(14 3 17 / .8)); }
+  .crest { padding: 0 0 0 var(--side); text-align: left; }
+  .balaji { width: clamp(72px, 13svh, 116px); margin-inline: 0; }
+  .three-d { margin-inline: 0; font-size: clamp(2.6rem, 4.2vw, 3.7rem); }
+  .hero-text, .quick, .extra { z-index: 1; padding: 0 1.25rem 0 calc(var(--side) + 1.1rem); }
+  .hero-text { padding: .3rem 1rem 1.25rem var(--side); }
+  .hero::before { z-index: 1; grid-area: quick-start / quick-start / extra-end / quick-end; margin: 0 .75rem 0 var(--side); pointer-events: none; }
+  .quick { padding-top: 1rem; }
+  .extra { padding-bottom: 1rem; }
+  .film::before, .film::after { background: linear-gradient(90deg, var(--night), #0a020c 25%); }
+  .caption { top: 1.25rem; left: 7%; }
+  .caption strong { font-size: 2.1rem; }
+  .pause { top: 1.5rem; right: 1.5rem; }
+  .picker { inset: auto 0 1.5rem; margin-inline: auto; width: clamp(18rem, 27vw, 24rem); }
   .vehicle { grid-template: minmax(25rem, auto) / minmax(0, 1fr) minmax(0, 1fr); }
   .shot { position: relative; aspect-ratio: auto; }
   .shot img { position: absolute; inset: 0; }
@@ -322,6 +331,7 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   .vehicle .button { padding-inline: 1.5rem; }
 }
 @media (max-width: 640px) {
+  .stage { --rest: -42cqh; --near: .682; --mid: 50%; --fit: 112cqw; --van-fit: 124cqw; }
   .top { gap: .6rem; }
   .brand span { display: none; }
   .button.small, .menu { padding: .6rem .85rem .5rem; font-size: 1.05rem; }
@@ -335,24 +345,11 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   blockquote { font-size: 1.75rem; }
   .crest { padding: .5rem 1rem .75rem; }
   .balaji { width: 74px; }
-  .pause { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; right: .4rem; bottom: .4rem; padding: 0; font-size: 0; border-radius: 50%; }
-  .pause::before { content: ""; width: .7rem; height: .8rem; background: linear-gradient(90deg, #fff 35%, transparent 0 65%, #fff 0); }
-  .stopped .pause::before { background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .ride { --h: 7.5rem; grid-template-columns: minmax(0, 9fr) minmax(0, 13fr); }
-  .photo { inset: 0 auto 7.5rem 0; }
-  .photo.right { inset: 0 0 7.5rem auto; }
-  .card { bottom: 8.1rem; padding: .35rem .6rem .25rem; }
-  .sign { padding: .4rem .3rem .3rem; line-height: 1.2; border-radius: 7px; box-shadow: inset 0 0 0 2px #0b6b45, inset 0 0 0 3.5px #fff, 0 4px 10px rgb(5 2 24 / .6); }
-  .sign b { font-size: 1rem; line-height: 1.4; }
-  .sign strong { font-size: 1.0625rem; }
-  .sign span { font-size: 1rem; }
-  .lane i { width: 13rem; margin-left: -6.5rem; }
-  .card strong { font-size: 1rem; }
   .vehicle h3 { font-size: 1.3rem; }
   .vehicle li { padding-left: 1.3rem; font-size: 1.0625rem; }
 
   body { padding-bottom: 4.5rem; }
-  .bar { position: fixed; z-index: 4; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .6rem 4.9rem calc(.6rem + env(safe-area-inset-bottom)) .75rem; background: #0f0a33; border-top: 1px solid #5a4dc4; transition: translate .25s; }
+  .bar { position: fixed; z-index: 4; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; padding: .6rem 4.9rem calc(.6rem + env(safe-area-inset-bottom)) .75rem; background: #16051a; border-top: 1px solid #8f4391; transition: translate .25s; }
   .bar > * { display: flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .2rem .5rem 0; border-radius: 9px; font: 650 1.0625rem/1.2 "Anek Latin", sans-serif; }
   .bar .logo { margin: 0 .4em 0 0; }
   .booking .bar { translate: 0 110%; }
@@ -363,7 +360,7 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
   .vehicle ul { margin-block: 0 1rem; line-height: 1.6; }
   .vehicle .button { width: 100%; padding-inline: .4rem; }
   .route.short li:nth-child(n + 7) { display: none; }
-  .route.short .all { display: block; width: 100%; margin-top: .75rem; padding: .8rem; font-weight: 650; color: #fff; text-align: center; border: 2px solid #7a6fe0; border-radius: 8px; }
+  .route.short .all { display: block; width: 100%; margin-top: .75rem; padding: .8rem; font-weight: 650; color: #fff; text-align: center; border: 2px solid #b56ab5; border-radius: 8px; }
   .routes { margin-top: 1.75rem; gap: 2.25rem; }
   .safety ul { grid-template-columns: 1fr; gap: .75rem; }
   .safety li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; }
@@ -393,8 +390,12 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 @media (max-width: 350px) { .fields { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .lane img { animation-name: arrive-gently, front; }
-  .lane i::before { animation-duration: 1.2s; }
+  .rig.on, .rig.van.on { animation: arrive-gently 2.6s ease-out backwards; }
+  .world .rig.leaving, .world .rig.van.leaving { visibility: hidden; animation: none; }
+  .stage.swap .camera, .stage.cut .film::before, .stage.cut .film::after { animation: none; }
+  .asphalt::before { animation-duration: 1.1s; }
+  .palm, .world.van .palm { animation-duration: 12s; animation-delay: calc(var(--wait) * 2.667); }
+  .ride { animation-duration: 8s; }
   .lit, .service.lit, .vehicle.lit, .safety .lit, .gallery .lit { animation-duration: 9s; }
   .mover { --rise: -5px; }
   .mover:not(.in) { translate: 0 30px; rotate: none; scale: 1; }
