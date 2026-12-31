@@ -55,6 +55,7 @@ h1 { perspective: 900px; }
 .asphalt::before { content: ""; position: absolute; inset: -60cqh auto 0 calc(50% - 2cqh); width: 4cqh; background: linear-gradient(#ffd15c 50%, transparent 0) 50% 100% / 4cqh 60cqh repeat-y; animation: road .42s linear infinite reverse; }
 /* The road and palms run back towards the hills, so the vehicle drives forward */
 .palm { left: var(--lane); bottom: 0; width: 80cqh; height: 120cqh; margin-left: calc(var(--at) - 40cqh); background: 50% 100% / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 240'%3E%3Cpath d='M76 240q-2-90 6-160l6 1q-6 70 0 159z' fill='%23150619'/%3E%3Cg fill='%23200b26'%3E%3Cpath d='M84 82Q50 40 8 66 46 56 84 82zM84 82Q40 66 14 116 44 82 84 82zM84 82Q62 20 30 20 62 36 84 82zM84 82Q92 24 128 14 98 40 84 82zM84 82Q118 40 156 62 118 58 84 82zM84 82Q126 70 148 114 122 84 84 82zM84 82Q58 90 52 136 66 98 84 82zM84 82Q112 92 114 134 102 100 84 82z'/%3E%3Ccircle cx='78' cy='86' r='6'/%3E%3Ccircle cx='89' cy='88' r='6'/%3E%3C/g%3E%3C/svg%3E"); animation: pass-by 4.5s linear infinite reverse; animation-delay: var(--wait); }
+.mist.behind { display: none; }
 .mist { inset: calc(100cqh - var(--far) - 7cqh) -10% auto; height: 17cqh; background: radial-gradient(ellipse 50% 50%, rgb(255 176 130 / .5), transparent); animation: mist 9s ease-in-out infinite alternate; }
 
 /* A vehicle on the road: .rig stands on the lane, .slide moves with the swipe, .ride sways */
@@ -67,7 +68,8 @@ h1 { perspective: 900px; }
 .held .slide { transition: none; }
 .ride { position: absolute; inset: 0; animation: cruise 7s ease-in-out infinite; transform-origin: 50% 100%; }
 .ride > * { position: absolute; }
-.ride img { inset: 0; width: 100%; height: 100%; max-width: none; }
+.ride picture { display: contents; }
+.ride img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .shadow { inset: 82% -7% -7% -3%; background: radial-gradient(ellipse 50% 50%, rgb(8 1 10 / .95) 55%, transparent); rotate: 5deg; }
 
 /* Film look: dark corners */
@@ -290,14 +292,18 @@ footer .tagline { font-size: 1.35rem; color: #ffd873; margin-bottom: 1rem; }
 }
 /* Wide screens: words on the left, the film scene on the right */
 @media (min-width: 1000px) {
-  .hero { --side: clamp(2.6rem, 4.4vw, 6rem); grid-template: minmax(1.6rem, 1fr) auto minmax(.8rem, 1fr) auto minmax(1rem, 1fr) auto auto minmax(1.6rem, 1fr) / minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: ". scene" "name scene" ". scene" "text scene" ". scene" "quick scene" "extra scene" ". scene"; min-height: max(39rem, min(100svh - 5rem, 54rem)); background: linear-gradient(90deg, transparent 20%, var(--night) 45%), var(--kolam) 0 0 / 72px, var(--night); }
+  .hero { --side: clamp(2.6rem, 4.4vw, 6rem); grid-template: minmax(1.6rem, 1fr) auto minmax(.8rem, 1fr) auto minmax(1rem, 1fr) auto auto minmax(1.6rem, 1fr) / minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: ". scene" "name scene" ". scene" "text scene" ". scene" "quick scene" "extra scene" ". scene"; min-height: max(39rem, min(100svh - 5rem, 54rem)); background: linear-gradient(90deg, transparent 12%, var(--night) 48%), radial-gradient(ellipse 34% 75% at 25% 45%, #4a1650, transparent), var(--kolam) 0 0 / 72px, var(--night); }
   .stage { height: auto; }
-  .film { background: linear-gradient(90deg, var(--night), transparent 22%), radial-gradient(ellipse 80% 85% at 50% 50%, transparent 55%, rgb(14 3 17 / .75)), linear-gradient(transparent 76%, rgb(14 3 17 / .8)); }
+  .film { background: linear-gradient(90deg, var(--night), transparent 12%), linear-gradient(transparent 86%, rgb(14 3 17 / .7)); }
+  /* Clear vehicles: the mist stays behind them, and they rest at their true size so the picture is not scaled twice */
+  .mist { display: none; }
+  .mist.behind { display: block; }
+  .rig { --rest: 0cqh; left: var(--mid); bottom: calc(var(--far) * (1 - var(--near))); height: calc(var(--tall) * var(--near)); }
   .crest { padding: 0 var(--side); }
   .balaji { width: clamp(84px, 16svh, 150px); }
   .three-d { font-size: clamp(2.8rem, 4.75vw, 5.8rem); }
   .hero-text, .quick, .extra { z-index: 1; padding: 0 var(--side); }
-  .hero::before { z-index: 0; grid-area: 1 / 1 / -1 / 2; margin: .9rem; pointer-events: none; }
+  .hero::before { content: none; }
   .hero-text { text-align: center; }
   .hero .tagline { margin-top: 0; font-size: clamp(1.6rem, 2.3vw, 2.4rem); }
   .intro { max-width: 58ch; margin-inline: auto; font-size: clamp(1.125rem, 1.35vw, 1.4rem); }
